@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lutong Bahay - Tortang Talong</title>
+    <link rel="icon" href="../img/logoo.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        body {
+            background-color: #f9f6f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: #f5f1eb;
+            padding: 0.75rem 2rem;
+            border-radius: 30px;
+            margin: 1rem auto;
+            max-width: 1200px;
+            box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .navbar-brand img {
+            width: 30px;
+            height: 30px;
+        }
+        .nav-link {
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+        .nav-link.active,
+        .nav-link:hover {
+            color: #d35400;
+            border-bottom: 3px solid #d35400;
+        }
+        .btn-subscribe {
+            background-color: #333;
+            border-radius: 50px;
+            padding: 0.4rem 1.5rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            transition: background-color 0.3s;
+        }
+        .btn-subscribe:hover {
+            background-color: #d35400;
+            color: #fff;
+        }
+
+        /* Recipe Page Styles */
+        .recipe-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .recipe-header-center {
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            background-color: #f5f1eb;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+        }
+
+        .recipe-badge {
+            background-color: #e76f51;
+            color: #fff;
+            font-weight: 700;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .recipe-title {
+            font-weight: 900;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: #2b2b2b;
+        }
+
+        .recipe-intro {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 2.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #2b2b2b;
+        }
+
+        .meta-item i {
+            font-size: 1.4rem;
+            color: #e76f51;
+        }
+
+        .recipe-hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .main-content {
+            flex: 2;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .intro-text {
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-section {
+            background-color: #cbe7ff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .tips-section h3 {
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tips-section h5 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #d35400;
+        }
+
+        .tips-section p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.8rem;
+        }
+
+        .tips-list li {
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .tips-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        .section-heading {
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 2.5rem 0 1.5rem 0;
+        }
+
+        .instruction-item {
+            margin-bottom: 2.5rem;
+        }
+
+        .instruction-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #d35400;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+        }
+
+        .instruction-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .instruction-img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-box {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-box h3 {
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #d35400;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-box li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .sidebar-box li:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-box {
+            background-color: #fff9f0;
+            border-left: 3px solid #f39c12;
+        }
+
+        .nutrition-box h4 {
+            font-weight: 900;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .nutrition-box p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .similar-section {
+            margin-top: 4rem;
+        }
+
+        .recipe-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .recipe-card-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-card-title {
+            font-weight: 900;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-card-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-card-meta {
+            font-size: 0.7rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .btn-recipe {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.35rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-recipe:hover {
+            background-color: #f39c12;
+            border-color: #f39c12;
+            color: #fff;
+        }
+
+        .subscribe-cta {
+            background: linear-gradient(135deg, #f2709c, #ff9472);
+            color: white;
+            text-align: center;
+            padding: 3.5rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0 3rem;
+        }
+
+        .subscribe-cta small {
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0.95;
+        }
+
+        .subscribe-cta h2 {
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin: 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .subscribe-cta p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .subscribe-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .subscribe-form button {
+            padding: 0.75rem 2rem;
+            background-color: #1b1b1b;
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-form button:hover {
+            background-color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1b1b1b;
+            color: #888;
+            padding: 1.5rem 1rem;
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        footer a {
+            color: #888;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #f39c12;
+        }
+
+        @media (max-width: 991px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .recipe-title {
+                font-size: 2rem;
+            }
+            .recipe-hero-image {
+                height: 300px;
+            }
+            .recipe-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: flex-start;
+            }
+            .subscribe-cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid justify-content-center">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-utensils"></i> Lutong Bahay
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav gap-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Featured</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="recipes.html">Recipes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Journey</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Culinary Chronicle</a></li>
+                    <li class="nav-item"><button class="btn btn-subscribe">Subscribe</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Recipe Content -->
+    <div class="recipe-container">
+        <!-- Recipe Header -->
+        <div class="recipe-header-center">
+            <span class="recipe-badge">Gulay</span>
+            <h1 class="recipe-title">Tortang Talong</h1>
+            <p class="recipe-intro">
+                
+ Ang <strong>Tortang Talong</strong> ay isa sa mga pinakapinoy na ulam — simple, mura, ngunit napakasarap! 
+        Ito ay ginagawang itlog na omelette na may inihaw o pinakuluang talong, perfect sa kanin o kahit pandesal.
+            </p>
+            
+            <div class="recipe-meta">
+                <div class="meta-item">
+                    <i class="far fa-clock"></i>
+                    <span><strong>COOK:</strong> 25–30 MINS</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-fire"></i>
+                    <span><strong>COOK TEMP:</strong> 175–180°C (Medium Heat</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-users"></i>
+                    <span><strong>3–4 SERVINGS</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Image -->
+        <img src="https://i.pinimg.com/736x/4b/4a/f8/4b4af8b8f7d86ac82a14f79b637f96b0.jpg" alt="Lemon Garlic Roasted Chicken" class="recipe-hero-image">
+
+        <!-- Content Grid -->
+        <div class="content-wrapper">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Introduction -->
+                <p class="intro-text">
+Madaling ihanda ang Tortang Talong — isang klasikong lutong bahay na madalas ipares sa pritong isda o sawsawang suka.
+          Maaari rin itong lagyan ng giniling na baboy o gulay para maging mas espesyal.
+                        </p>
+
+                <!-- SECOND PARAGRAPH
+                <p class="intro-text">Roasting a whole chicken might seem daunting, but fear not! We've broken down the process into easy-to-follow steps. From selecting the perfect bird to mastering the art of seasoning, we've got you covered. The combination of fresh lemon and garlic not only infuses the chicken with incredible flavor but also creates an aromatic experience that fills your kitchen with warmth.</p>
+                -->
+
+
+
+                <!-- Tips Section -->
+                <div class="tips-section">
+                    <h3>Tingnan Natin ang mga Pangunahing Alituntunin: Ang Mga Dapat at Hindi Dapat Gawin</h3>
+                    <h5>Mga Dapat Gawin (DO’s):</h5>
+                     <ul class="tips-list">
+                         <li>I-grill o i-toast muna ang talong para madaling balatan.</li>
+            <li>Durugin ang talong nang bahagya bago isawsaw sa itlog para pantay ang timpla.</li>
+            <li>Panatilihin ang mantika sa tamang init (175–180°C) upang maging golden brown at hindi mamantika.</li>
+                    </ul>
+                    
+                    <h5>Mga Hindi Dapat Gawin (DON’Ts):</h5>
+                    <ul class="tips-list">
+                      <li>Huwag i-prito sa sobrang init na mantika — madaling masusunog ang itlog.</li>
+            <li>Huwag kalimutang patuyuin ang talong bago isawsaw sa itlog para hindi tumalsik ang mantika.</li>
+
+                    </ul>
+                </div>
+
+                <!-- Instructions -->
+                <h2 class="section-heading">Paraan ng Pagluluto (Instructions)</h2>
+
+
+
+               <div class="instruction-item">
+          <h4 class="instruction-title">Hakbang 1: Ihawin o Pakuluin ang Talong</h4>
+          <p class="instruction-text">Ilagay ang talong sa kalan o grill at ihawin hanggang malambot at sunog-sunog ang balat. 
+          Pwede rin itong pakuluan ng 10–12 minuto hanggang lumambot.</p>
+        </div>
+
+        <div class="instruction-item">
+          <h4 class="instruction-title">Hakbang 2: Balatan at Durugin</h4>
+          <p class="instruction-text">Balatan nang maingat ang talong at durugin gamit ang tinidor. Huwag putulin ang tangkay — ito ang magsisilbing hawakan.</p>
+        </div>
+
+        <div class="instruction-item">
+          <h4 class="instruction-title">Hakbang 3: Ihanda ang Itlog</h4>
+          <p class="instruction-text">Sa isang bowl, batihin ang mga itlog, asin, at paminta. Pwede ring magdagdag ng giniling na baboy kung gusto mo ng tortang talong with meat.</p>
+        </div>
+
+        <div class="instruction-item">
+          <h4 class="instruction-title">Hakbang 4: Isawsaw at Iprito</h4>
+          <p class="instruction-text">Isawsaw ang bawat talong sa binating itlog at iprito sa kawaling may mantika sa medium heat (175–180°C) hanggang maging golden brown ang magkabilang side.</p>
+        </div>
+
+        <div class="instruction-item">
+          <h4 class="instruction-title">Hakbang 5: Ihain</h4>
+          <p class="instruction-text">Ipatong sa paper towel para maalis ang sobrang mantika. Ihain habang mainit kasama ang suka o ketchup bilang sawsawan!</p>
+        </div>
+
+
+
+
+
+                
+
+                <div class="tips-section" style="background-color: #f0f9ff;">
+           <h3>Storage & Leftovers</h3>
+          <p><strong>Refrigerator:</strong> Ilagay sa airtight container at itago hanggang 2 araw.</p>
+          <p><strong>Reheating Tip:</strong> I-microwave o i-toast muli sa 150°C sa loob ng 5 minuto para bumalik ang crispiness.</p>
+        </div>
+      </div>
+
+
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-box">
+                    <h3>Mga Sangkap (Ingredients)</h3>
+                    <ul>
+                         <li>4 pirasong talong (mahaba)</li>
+            <li>3 pirasong itlog</li>
+            <li>½ tsp asin</li>
+            <li>¼ tsp paminta</li>
+            <li>1–2 tbsp mantika (para sa pagprito)</li>
+            <li>(Opsyonal) ¼ cup giniling na baboy, sibuyas, bawang</li>
+
+                    </ul>
+                </div>
+
+               <div class="sidebar-box nutrition-box">
+                    <h4>Nutritional Information</h4>
+                     <p><strong>Serving Size:</strong> 1 piece<br>
+          <strong>Calories:</strong> 180<br>
+          <strong>Total Fat:</strong> 11g<br>
+          <strong>Protein:</strong> 8g<br>
+          <strong>Carbs:</strong> 10g<br>
+          <strong>Sodium:</strong> 240mg</p>
+                </div>
+
+                <div class="sidebar-box">
+                    <h3>Kitchen Tools Needed</h3>
+                    <ul>
+                       <li>Grill o kawali</li>
+            <li>Tinidor</li>
+            <li>Bowl para sa itlog</li>
+            <li>Sandok</li>
+            <li>Paper towel</li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Similar Recipes -->
+        <!--
+
+        <div class="similar-section">
+            <h2 class="section-heading">Similar Recipes</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="recipe-card">
+                        <img src="https://images.unsplash.com/photo-1580013759032-c96505e24c1f?w=600&h=300&fit=crop" alt="Savory Herb-Infused Chicken">
+                        <div class="recipe-card-content">
+                            <h4 class="recipe-card-title">Savory Herb-Infused Chicken</h4>
+                            <p class="recipe-card-desc">A delicious blend of Mediterranean herbs creates an aromatic masterpiece perfect for any dinner table.</p>
+                            <div class="recipe-card-meta">MAIN COURSE • 45 MINS</div>
+                            <a href="#" class="btn-recipe">View Recipe</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="recipe-card">
+                        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&h=300&fit=crop" alt="Decadent Chocolate Mousse">
+                        <div class="recipe-card-content">
+                            <h4 class="recipe-card-title">Decadent Chocolate Mousse</h4>
+                            <p class="recipe-card-desc">Rich, creamy, and utterly indulgent - this classic French dessert is easier to make than you think!</p>
+                            <div class="recipe-card-meta">DESSERT • 30 MINS</div>
+                            <a href="#" class="btn-recipe">View Recipe</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+    <!-- Subscribe Section -->
+        <!--
+
+    <div class="recipe-container">
+        <div class="subscribe-cta">
+            <small>Newsletter</small>
+            <h2>Join the Fun<br>Subscribe Now!</h2>
+            <p>Stay in the loop with our latest recipes, cooking tips, and exclusive kitchen stories in your inbox.</p>
+            <div class="subscribe-form">
+                <input type="email" placeholder="Email address">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+     -->
+
+    <!-- Footer -->
+    <footer>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+        <span>&copy; 2025 Lutong Bahay. All rights reserved.</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

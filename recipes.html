@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipes - Lutong Bahay</title>
+  <!-- Tab icon -->
+    <link rel="icon" href="../img/logoo.ico" type="image/x-icon">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- FontAwesome link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  body {
+      background-color: #f9f6f2;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    /* Navbar */
+    .navbar-custom {
+      background-color: #f5f1eb;
+      padding: 0.75rem 2rem;
+      border-radius: 30px;
+      margin: 1rem auto;
+      max-width: 1200px;
+      box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-link {
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: #d35400;
+      border-bottom: 3px solid #d35400;
+    }
+    .btn-subscribe {
+      background-color: #333;
+      border-radius: 50px;
+      padding: 0.4rem 1.5rem;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      transition: background-color 0.3s;
+    }
+    .btn-subscribe:hover {
+      background-color: #d35400;
+      color: #fff;
+    }
+
+    /* Recipes Header */
+    .recipes-header {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+    .recipes-header h1 {
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .recipes-header p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    /* Search and Filter Section */
+    .search-filter-section {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    .search-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1.2rem 0.75rem 3rem;
+      border: 2px solid #ddd;
+      border-radius: 30px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: #f39c12;
+    }
+    .search-box i {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+    }
+    .sort-dropdown {
+      position: relative;
+    }
+    .sort-btn {
+      background-color: #fff;
+      border: 2px solid #ddd;
+      border-radius: 30px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .sort-btn:hover {
+      border-color: #f39c12;
+      background-color: #fff5e6;
+    }
+    .sort-menu {
+      display: none;
+      position: absolute;
+      top: 110%;
+      right: 0;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgb(0 0 0 / 0.15);
+      min-width: 200px;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .sort-menu.active {
+      display: block;
+    }
+    .sort-option {
+      padding: 0.75rem 1.2rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .sort-option:hover {
+      background-color: #f9f6f2;
+    }
+    .sort-option.selected {
+      background-color: #fff5e6;
+      color: #f39c12;
+      font-weight: 600;
+    }
+
+    /* Filter Buttons */
+    .filter-buttons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      background-color: transparent;
+      border: 1.5px solid #999;
+      border-radius: 30px;
+      padding: 0.4rem 1.3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #555;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: #b6d7ff;
+      border-color: #4a90e2;
+      color: #1d3a72;
+    }
+
+    /* Recipe Grid */
+    .recipes-grid {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .recipe-card {
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgb(0 0 0 / 0.08);
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+      background-color: #fff;
+      overflow: hidden;
+    }
+    .recipe-card:hover {
+      box-shadow: 0 10px 20px rgb(0 0 0 / 0.15);
+      transform: translateY(-5px);
+    }
+    .recipe-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .recipe-card-body {
+      padding: 1.2rem;
+    }
+    .recipe-category {
+      display: inline-block;
+      background-color: #f6705c;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .recipe-title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    .recipe-desc {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      color: #555;
+      line-height: 1.4;
+    }
+    .recipe-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #999;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+    .recipe-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn-view-recipe {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid #ccc;
+      color: #333;
+      background-color: #fff;
+      transition: all 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-view-recipe:hover {
+      background-color: #f39c12;
+      border-color: #f39c12;
+      color: #fff;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #999;
+    }
+    .no-results i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    .no-results p {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1b1b1b;
+      color: #888;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: #888;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #f39c12;
+    }
+
+    @media (max-width: 767px) {
+      .recipes-header h1 {
+        font-size: 1.8rem;
+      }
+      .search-container {
+        flex-direction: column;
+      }
+      .sort-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .sort-menu {
+        right: auto;
+        left: 0;
+        width: 100%;
+      }
+    }
+</style>>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid justify-content-center">
+      <a class="navbar-brand" href="index.html">
+        <i class="fa-solid fa-utensils"></i> Lutong Bahay
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-4">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Featured</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Recipes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#journey">Journey</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#chronicle">Culinary Chronicle</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-subscribe">Subscribe</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Recipes Header -->
+  <div class="recipes-header">
+    <h1>Explore Our Recipes</h1>
+    <p>Tuklasin ang mga masasarap na putahe mula sa iba’t ibang panig ng mundo.</p>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <div class="search-container">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" id="searchInput" placeholder="Search recipes..." />
+      </div>
+      <div class="sort-dropdown">
+        <button class="sort-btn" id="sortBtn">
+          <i class="bi bi-funnel"></i>
+          <span id="sortLabel">Sort By</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="sort-menu" id="sortMenu">
+          <div class="sort-option selected" data-sort="default">Default</div>
+          <div class="sort-option" data-sort="name-asc">Name (A-Z)</div>
+          <div class="sort-option" data-sort="name-desc">Name (Z-A)</div>
+          <div class="sort-option" data-sort="time-asc">Time (Low to High)</div>
+          <div class="sort-option" data-sort="time-desc">Time (High to Low)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="almusal">Almusal</button>
+        <button class="filter-btn" data-category="tanghalian">Tanghalian</button>
+        <button class="filter-btn" data-category="hapunan">Hapunan</button>
+        <button class="filter-btn" data-category="panghimagas">Panghimagas</button>
+        <button class="filter-btn" data-category="gulay">Gulay</button>
+    </div>
+  </div>
+
+  <!-- Recipes Grid -->
+  <div class="recipes-grid" id="recipesGrid"></div>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <span>&copy; 2025 Lutong Bahay. All rights reserved.</span>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // ================================
+  // 📜 RECIPE DATA
+  // ================================
+  const recipes = [
+    {
+      id: 1,
+      name: "Adobong Manok",
+      category: "tanghalian",
+      time: 45,
+      serves: 4,
+      desc: "Klasikong Filipino chicken adobo na may toyo at suka.",
+      image: "https://i.pinimg.com/736x/aa/6e/4e/aa6e4ece961915b6efffa0adab92aa6e.jpg",
+      link: "adobongmanok.html"
+    },
+    {
+      id: 2,
+      name: "Champorado",
+      category: "almusal",
+      time: 35,
+      serves: 4,
+      desc: "Matamis na chocolate rice porridge, perpekto para sa almusal.",
+      image: "https://i.pinimg.com/736x/2a/71/6f/2a716f35f560544dd4678d7a4b091f32.jpg",
+      link: "champorado.html"
+    },
+    {
+      id: 3,
+      name: "Sinigang na Baboy",
+      category: "hapunan",
+      time: 75,
+      serves: 6,
+      desc: "Maasim na sabaw na may baboy at mga gulay.",
+      image: "https://i.pinimg.com/1200x/7d/cb/30/7dcb3033f5389ca5e87d6bd74707616e.jpg",
+      link: "sinigangnababay.html"
+    },
+    {
+      id: 4,
+      name: "Tortang Talong",
+      category: "gulay",
+      time: 30,
+      serves: 4,
+      desc: "Tortang talong, simple at masarap.",
+      image: "https://i.pinimg.com/736x/4b/4a/f8/4b4af8b8f7d86ac82a14f79b637f96b0.jpg",
+      link: "tortangtalong.html"
+    },
+    {
+      id: 5,
+      name: "Halo-Halo",
+      category: "panghimagas",
+      time: 20,
+      serves: 4,
+      desc: "Sikat na Filipino dessert na may yelo at halo-halong prutas.",
+      image: "https://i.pinimg.com/736x/3e/ea/bf/3eeabfa2aefc28783a042fe414246d15.jpg",
+      link: "halohalo.html"
+    },
+    {
+      id: 6,
+      name: "Pinakbet",
+      category: "gulay",
+      time: 45,
+      serves: 5,
+      desc: "Halo-halong gulay na niluto sa bagoong.",
+      image: "https://i.pinimg.com/1200x/00/7e/49/007e49db70d80b2d578dbb31669e0aa8.jpg",
+      link: "pinakbet.html"
+    }
+  ];
+
+  // ================================
+  // ⚙️ STATE VARIABLES
+  // ================================
+  let filteredRecipes = [...recipes];
+  let currentCategory = "all";
+  let currentSort = "default";
+
+  // ================================
+  // 🧑‍🍳 RENDER RECIPES
+  // ================================
+  function renderRecipes() {
+    const grid = document.getElementById("recipesGrid");
+    if (!grid) return;
+
+    if (filteredRecipes.length === 0) {
+      grid.innerHTML = `
+        <div class="no-results" style="grid-column: 1 / -1; text-align:center; padding:2rem;">
+          <i class="bi bi-search" style="font-size:2rem; color:#888;"></i>
+          <p style="margin-top:0.5rem;">No recipes found. Try a different search or filter.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filteredRecipes.map(recipe => `
+      <div class="recipe-card">
+        <img src="${recipe.image}" alt="${recipe.name}" />
+        <div class="recipe-card-body">
+          <span class="recipe-category">${recipe.category}</span>
+          <h3 class="recipe-title">${recipe.name}</h3>
+          <p class="recipe-desc">${recipe.desc}</p>
+          <div class="recipe-meta">
+            <span><i class="bi bi-clock"></i> ${recipe.time} mins</span>
+            <span><i class="bi bi-people"></i> ${recipe.serves} serves</span>
+          </div>
+          ${recipe.link ? 
+            `<a href="${recipe.link}" class="btn-view-recipe">View Recipe</a>` 
+            : `<button class="btn-view-recipe" disabled>Coming Soon</button>`
+          }
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // ================================
+  // 🔍 FILTER FUNCTION
+  // ================================
+  function filterRecipes() {
+    const searchTerm = document.getElementById("searchInput")?.value.toLowerCase() || "";
+    filteredRecipes = recipes.filter(recipe => {
+      const matchCategory = currentCategory === "all" || recipe.category === currentCategory;
+      const matchSearch = recipe.name.toLowerCase().includes(searchTerm) || recipe.desc.toLowerCase().includes(searchTerm);
+      return matchCategory && matchSearch;
+    });
+    sortRecipes();
+    renderRecipes();
+  }
+
+  // ================================
+  // ↕️ SORT FUNCTION
+  // ================================
+  function sortRecipes() {
+    switch (currentSort) {
+      case "name-asc":
+        filteredRecipes.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case "name-desc":
+        filteredRecipes.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+      case "time-asc":
+        filteredRecipes.sort((a, b) => a.time - b.time);
+        break;
+      case "time-desc":
+        filteredRecipes.sort((a, b) => b.time - a.time);
+        break;
+      default:
+        filteredRecipes.sort((a, b) => a.id - b.id);
+    }
+  }
+
+  // ================================
+  // 🔠 SEARCH INPUT
+  // ================================
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", filterRecipes);
+  }
+
+  // ================================
+  // 🏷️ CATEGORY FILTER BUTTONS
+  // ================================
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      currentCategory = this.dataset.category;
+      filterRecipes();
+    });
+  });
+
+  // ================================
+  // ⏬ SORT DROPDOWN
+  // ================================
+  const sortBtn = document.getElementById("sortBtn");
+  const sortMenu = document.getElementById("sortMenu");
+
+  if (sortBtn && sortMenu) {
+    sortBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sortMenu.classList.toggle("active");
+    });
+
+    document.addEventListener("click", () => sortMenu.classList.remove("active"));
+    sortMenu.addEventListener("click", (e) => e.stopPropagation());
+
+    document.querySelectorAll(".sort-option").forEach(option => {
+      option.addEventListener("click", function() {
+        document.querySelectorAll(".sort-option").forEach(o => o.classList.remove("selected"));
+        this.classList.add("selected");
+        currentSort = this.dataset.sort;
+
+        const sortLabels = {
+          "default": "Sort By",
+          "name-asc": "Name (A-Z)",
+          "name-desc": "Name (Z-A)",
+          "time-asc": "Time (Low-High)",
+          "time-desc": "Time (High-Low)"
+        };
+
+        const sortLabel = document.getElementById("sortLabel");
+        if (sortLabel) sortLabel.textContent = sortLabels[currentSort];
+        filterRecipes();
+        sortMenu.classList.remove("active");
+      });
+    });
+  }
+
+  // ================================
+  // INITIAL RENDER
+  // ================================
+  renderRecipes();
+});
+</script>
+
+
+</body>
+</html>

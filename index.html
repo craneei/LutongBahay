@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ 
+    <title>Lutong Bahay</title>
+    <!-- Tab icon -->
+    <link rel="icon" href="../img/logoo.ico" type="image/x-icon">
+  
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+<!-- FontAwesome link -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+
+
+ <!--  <link rel="stylesheet" href="../css/style.css" />-->
+
+ <style>
+  body {
+      background-color: #f9f6f2;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    /* Navbar */
+    .navbar-custom {
+      background-color: #f5f1eb;
+      padding: 0.75rem 2rem;
+      border-radius: 30px;
+      margin: 1rem auto;
+      max-width: 1200px;
+      box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .navbar-brand img {
+      width: 30px;
+      height: 30px;
+    }
+    .nav-link {
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: #d35400;
+      border-bottom: 3px solid #d35400;
+    }
+    .btn-subscribe {
+      background-color: #333;
+      border-radius: 50px;
+      padding: 0.4rem 1.5rem;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      transition: background-color 0.3s;
+    }
+    .btn-subscribe:hover {
+      background-color: #d35400;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      filter: brightness(0.5);
+      border-radius: 20px;
+    }
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+      width: 90%;
+      max-width: 700px;
+    }
+    .hero-text h1 {
+      font-weight: 900;
+      font-size: 2.5rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .hero-text p {
+      margin: 1rem 0 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .btn-explore {
+      background-color: #f39c12;
+      border: none;
+      padding: 0.7rem 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 30px;
+      box-shadow: 0 3px 6px rgb(243 156 18 / 0.6);
+      transition: background-color 0.3s;
+    }
+    .btn-explore:hover {
+      background-color: #e67e22;
+      box-shadow: 0 5px 10px rgb(230 126 34 / 0.7);
+      color: #fff;
+    }
+
+    /* Info Section */
+    .info-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      background-color: #cbe7ff;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .info-left {
+      max-width: 600px;
+    }
+    .info-left small.explore-tag {
+      background-color: #f6705c;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .info-left h2 {
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+    .info-left p {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.5;
+    }
+    .btn-see-more {
+      margin-top: 1rem;
+      background: none;
+      border: 1.5px solid #333;
+      padding: 0.4rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn-see-more:hover {
+      background-color: #333;
+      color: #fff;
+    }
+    .info-right {
+      flex: 1;
+      min-width: 220px;
+    }
+    .info-right ul {
+      list-style: none;
+      padding-left: 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #333;
+      border-left: 2px solid #b3d1ff;
+      padding-left: 1.25rem;
+    }
+    .info-right ul li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .info-right ul li:hover {
+      color: #f39c12;
+    }
+    .info-right ul li i {
+      font-size: 1.4rem;
+      color: #666;
+      min-width: 25px;
+      text-align: center;
+    }
+
+    /* Featured Recipes */
+    .featured-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+    .featured-section h3 {
+      font-weight: 900;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .card-featured {
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgb(0 0 0 / 0.08);
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .card-featured:hover {
+      box-shadow: 0 10px 20px rgb(0 0 0 / 0.15);
+      transform: translateY(-5px);
+    }
+    .card-featured img {
+      border-radius: 15px 15px 0 0;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-featured-body {
+      padding: 1rem 1.2rem;
+    }
+    .card-featured-title {
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    .card-featured-desc {
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+    .card-featured-info {
+      font-size: 0.7rem;
+      color: #999;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    .btn-view-recipe {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 0.25rem 1rem;
+      border: 1px solid #ccc;
+      color: #333;
+      background-color: #fff;
+      transition: all 0.3s;
+      display: inline-block;
+      margin-top: 0.4rem;
+    }
+    .btn-view-recipe:hover {
+      background-color: #f39c12;
+      border-color: #f39c12;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Recipes Journey */
+    .journey-section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .journey-section small.recipes-tag {
+      background-color: #f6705c;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .journey-section h2 {
+      font-weight: 900;
+      font-size: 2rem;
+      margin-top: 0.5rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .journey-section p {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+    /* Journey filter buttons */
+    .journey-filters {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .journey-filters button {
+      background-color: transparent;
+      border: 1.5px solid #999;
+      border-radius: 30px;
+      padding: 0.3rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #555;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .journey-filters button.active,
+    .journey-filters button:hover {
+      background-color: #b6d7ff;
+      border-color: #4a90e2;
+      color: #1d3a72;
+    }
+
+    /* Journey cards grid */
+    .journey-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .journey-card {
+      position: relative;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgb(0 0 0 / 0.05);
+      background-color: #fff;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .journey-card:hover {
+      box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
+      transform: translateY(-5px);
+    }
+    .journey-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 15px 15px 0 0;
+    }
+    .journey-card-body {
+      padding: 1rem 1.2rem;
+    }
+    .journey-card-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .journey-card-desc {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.7rem;
+    }
+    .journey-card-btn {
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      border: 1px solid #ccc;
+      color: #333;
+      background-color: #fff;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .journey-card-btn:hover {
+      background-color: #f39c12;
+      border-color: #f39c12;
+      color: #fff;
+    }
+
+    /* New Tag on Cards */
+    .new-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #90ee90;
+      color: #0a4400;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      user-select: none;
+    }
+
+    /* Culinary Chronicle Section */
+    .chronicle-section {
+      max-width: 1200px;
+      margin: 5rem auto 3rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      border-radius: 20px;
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgb(0 0 0 / 0.05);
+    }
+    .chronicle-left {
+      grid-column: span 1;
+      margin-top: 4rem;
+    }
+    .chronicle-left small {
+      background-color: #f6705c;
+      color: #fff;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    .chronicle-left h3 {
+      font-weight: 900;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .chronicle-left p {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    .btn-read-more {
+      border-radius: 30px;
+      border: 1.5px solid #333;
+      padding: 0.5rem 1.6rem;
+      background-color: transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn-read-more:hover {
+      background-color: #333;
+      color: #fff;
+    }
+    .chronicle-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 140px;
+      gap: 1rem;
+      border-radius: 20px;
+    }
+    .chronicle-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+    .chronicle-images img:first-child {
+      grid-column: span 2;
+    }
+
+    /* Subscription Section */
+    .subscribe-section {
+      background: linear-gradient(135deg, #f2709c, #ff9472);
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-radius: 30px;
+      margin: 4rem auto 3rem;
+      max-width: 1200px;
+    }
+    .subscribe-section small {
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.9;
+      letter-spacing: 2px;
+    }
+    .subscribe-section h2 {
+      font-weight: 900;
+      font-size: 2.2rem;
+      margin: 0.8rem 0 1.5rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .subscribe-section p {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .subscribe-input-group {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .subscribe-input {
+      border-radius: 50px 0 0 50px;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      flex: 1;
+    }
+    .subscribe-button {
+      border-radius: 0 50px 50px 0;
+      border: none;
+      padding: 0.6rem 1.8rem;
+      background-color: #1b1b1b;
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: background-color 0.3s;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .subscribe-button:hover {
+      background-color: #f2709c;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1b1b1b;
+      color: #888;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: #888;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #f39c12;
+    }
+
+
+
+
+
+
+
+
+
+
+    /* for journey */
+   /* ===== JOURNEY SLIDER SECTION ===== */
+.journey-section {
+  text-align: center;
+  padding: 60px 0;
+  background-color: #fafafa;
+}
+
+.journey-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.journey-section p {
+  color: #555;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+/* --- Slider Container --- */
+.journey-slider {
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* --- Track that holds slides --- */
+.slider-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+/* --- Individual Slide --- */
+.journey-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.journey-slide img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.journey-slide h4 {
+  margin-top: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+}
+
+.journey-slide p {
+  font-size: 15px;
+  color: #444;
+  max-width: 80%;
+  margin: 8px auto 0;
+}
+
+/* --- Navigation Buttons --- */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-size: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 10;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .journey-slide img {
+    max-height: 250px;
+  }
+
+  .journey-slide h4 {
+    font-size: 20px;
+  }
+
+  .slider-btn {
+    font-size: 18px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-slide p {
+    font-size: 14px;
+  }
+
+  .slider-btn {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+}
+
+
+
+
+
+
+    @media (max-width: 767px) {
+      .hero img {
+        height: 250px;
+      }
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .info-section {
+        flex-direction: column;
+        padding: 2rem 1rem;
+      }
+      .info-right ul {
+        border-left: none;
+        padding-left: 0;
+        display: flex;
+        justify-content: space-around;
+      }
+      .info-right ul li {
+        margin-bottom: 0;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.7rem;
+      }
+      .info-right ul li i {
+        font-size: 1.6rem;
+      }
+      .chronicle-section {
+        grid-template-columns: 1fr !important;
+      }
+      .chronicle-images {
+        grid-template-columns: 1fr !important;
+        grid-auto-rows: 180px;
+      }}
+ </style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid justify-content-center">
+      <a class="navbar-brand" href="#">
+      <i class="fa-solid fa-utensils"></i> Lutong Bahay
+
+
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav gap-4">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Featured</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="recipes.html">Recipes</a>
+          </li>
+
+          <!---->
+          <li class="nav-item">
+            <a class="nav-link" href="#journey">Journey</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#chronicle">Culinary Chronicle</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-subscribe">Subscribe</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero position-relative">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Delicious food" />
+    <div class="hero-text">
+      <h1>Welcome sa Lutong Bahay</h1>
+      <p>Tuklasin ang mga resipe na magbibigay saya at lasa sa iyong kusina.</p>
+        <a href="recipes.html" class="btn btn-explore">Explore Recipes</a>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section">
+    <div class="info-left">
+      <small class="explore-tag">Explore</small>
+      <h2>Why Choose Lutong Bahay?</h2>
+      <p>Mula sa mabilisang hapunan hanggang sa masasarap na gourmet na pagkain, makakahanap ka ng inspirasyon para sa bawat pagkain. Ang aming mga resipe ay pinili ng mga nangungunang chef at mga mahilig sa pagkain.</p>
+      <button class="btn-see-more">See More</button>
+    </div>
+    <div class="info-right">
+      <ul>
+        <li><i class="bi bi-lightning-charge-fill"></i> Mabilis at Madali</li>
+        <li><i class="bi bi-star-fill"></i> Chef's Specials</li>
+        <li><i class="bi bi-heart-fill"></i> Masustansyang Pagpipilian</li>
+        <li><i class="bi bi-globe2"></i> Pandaigdigang Lutuin</li>
+        <li><i class="bi bi-clock-history"></i> Nakakatipid sa Oras</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  <section id="featured" class="featured-section px-3">
+    <h3>Featured Recipes</h3>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card card-featured">
+          <img src="https://i.pinimg.com/736x/aa/6e/4e/aa6e4ece961915b6efffa0adab92aa6e.jpg" class="card-img-top" alt="Avocado Salad" />
+          <div class="card-featured-body">
+            <h5 class="card-featured-title">Adobong Manok</h5>
+            <p class="card-featured-desc">Klasikong Filipino chicken adobo na may toyo at suka.</p>
+            <p class="card-featured-info">Prep: 45 mins | Serves: 4</p>
+            <a href="adobongmanok.html" class="btn-view-recipe">View Recipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-featured">
+          <img src="https://i.pinimg.com/736x/3e/ea/bf/3eeabfa2aefc28783a042fe414246d15.jpg" class="card-img-top" alt="Spaghetti Bolognese" />
+          <div class="card-featured-body">
+            <h5 class="card-featured-title">Halo-Halo</h5>
+            <p class="card-featured-desc">Sikat na Filipino dessert na may yelo at halo-halong prutas.</p>
+            <p class="card-featured-info">Prep: 35 mins | Serves: 4</p>
+            <a href="halohalo.html" class="btn-view-recipe">View Recipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-featured">
+          <img src="https://i.pinimg.com/1200x/7d/cb/30/7dcb3033f5389ca5e87d6bd74707616e.jpg" class="card-img-top" alt="Berry Pancakes" />
+          <div class="card-featured-body">
+            <h5 class="card-featured-title">Sinigang na Baboy</h5>
+            <p class="card-featured-desc">Sweet and fluffy breakfast delight.</p>
+            <p class="card-featured-info">Prep: 75 mins | Serves: 6</p>
+            <a href="sinigangnababay.html" class="btn-view-recipe">View Recipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Recipes Journey -->
+<section id="journey" class="journey-section">
+  <small class="recipes-tag">Recipes Journey</small>
+  
+  <h2>Mga Paboritong Ulam ng Pamilyang Pilipino</h2>
+  <p>Mga klasikong putaheng Pinoy na palaging nasa hapag-kainan.</p>
+
+  <div class="journey-slider">
+    <button class="slider-btn prev">❮</button>
+
+    <div class="slider-track">
+
+      <div class="journey-slide">
+        <img src="https://i.pinimg.com/736x/e2/95/a8/e295a8e416096d4172669cb4649e4ae8.jpg" alt="Kare-Kare">
+        <h4>Kare-Kare</h4>
+        <p>Malapot na peanut sauce na may tuwalya, tuhod, gulay at bagoong.</p>
+      </div>
+
+      <div class="journey-slide">
+        <img src="https://i.pinimg.com/1200x/ae/a9/93/aea993e8d56ef2d36dbd6d7f34f6149f.jpg" alt="Lechon">
+        <h4>Lechon</h4>
+        <p>Malutong na balat at malinamnam na karne — bida sa handaan.</p>
+      </div>
+
+      <div class="journey-slide">
+        <img src="https://i.pinimg.com/1200x/c9/45/e0/c945e06322511121595eea6511317d8f.jpg" alt="Bicol Express">
+        <h4>Bicol Express</h4>
+        <p>Maanghang at malinamnam na pork in coconut milk at sili.</p>
+      </div>
+
+      <div class="journey-slide">
+        <img src="https://i.pinimg.com/1200x/a4/16/60/a416606530d824ccf62190e1d57550b7.jpg" alt="Tapsilog">
+        <h4>Tapsilog</h4>
+        <p>Classic breakfast na may tapa, sinangag, at itlog.</p>
+      </div>
+
+    </div>
+
+    <button class="slider-btn next">❯</button>
+  </div>
+</section>
+
+
+
+  <!-- Culinary Chronicle -->
+  <section id="chronicle" class="chronicle-section">
+    <div class="chronicle-left">
+      <small>Culinary Chronicle</small>
+      <h3>Latest from the Kitchen</h3>
+      <p>Stay up to date with our latest blog posts, cooking tips, and exclusive chef interviews to inspire your next meal.</p>
+      <!-- <button class="btn-read-more">Read More</button>-->
+    </div>
+    <div class="chronicle-images">
+      <img src="https://i.pinimg.com/1200x/58/f1/85/58f1850ce57326196ca915b10a9439ae.jpg" alt="Cooking blog 1" />
+      <img src="https://i.pinimg.com/1200x/a0/57/0d/a0570df4bd8e2d2c3f2b34ac52d2d502.jpg" alt="Cooking blog 2" />
+      <img src="https://i.pinimg.com/736x/3c/82/58/3c8258fe176c5f1b676edd71905cfdf5.jpg" alt="Cooking blog 3" />
+    </div>
+  </section>
+
+  <!-- Subscribe Section -->
+  <section class="subscribe-section">
+    <small>Subscribe</small>
+    <h2>Get Recipes Delivered to Your Inbox</h2>
+    <p>Join thousands of food lovers and receive weekly inspiration, exclusive recipes, and more.</p>
+    <form class="subscribe-input-group" onsubmit="event.preventDefault(); alert('Subscribed! Thank you!');">
+      <input type="email" class="subscribe-input" placeholder="Enter your email address" required />
+      <button type="submit" class="subscribe-button">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+    <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <span>&copy; 2025 Lutong Bahay. All rights reserved.</span>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const track = document.querySelector('.slider-track');
+  const slides = document.querySelectorAll('.journey-slide');
+  const nextBtn = document.querySelector('.next');
+  const prevBtn = document.querySelector('.prev');
+
+  if (!track || !slides.length || !nextBtn || !prevBtn) {
+    console.error("Slider elements not found. Check class names.");
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function updateSlide() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  nextBtn.addEventListener('click', function () {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateSlide();
+  });
+
+  prevBtn.addEventListener('click', function () {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateSlide();
+  });
+
+  // Initialize first slide position
+  updateSlide();
+});
+</script>
+
+  
+
+</body>
+</html>
